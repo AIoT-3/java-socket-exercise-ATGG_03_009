@@ -16,10 +16,15 @@ import com.nhnacademy.client.event.action.MessageAction;
 import com.nhnacademy.client.event.observer.Observer;
 import com.nhnacademy.client.event.subject.EventType;
 
+import java.util.Objects;
+
 public class MessageRecvObserver implements Observer {
     private final MessageAction messageAction;
 
     public MessageRecvObserver(MessageAction messageAction) {
+        if(Objects.isNull(messageAction)){
+            throw new IllegalArgumentException("messageAction is null");
+        }
         //TODO#1-8 MessageRecvObserver초기화 합니다.
         this.messageAction = messageAction;
     }
