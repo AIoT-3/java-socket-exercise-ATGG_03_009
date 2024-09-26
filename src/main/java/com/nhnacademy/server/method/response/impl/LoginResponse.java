@@ -47,6 +47,7 @@ public class LoginResponse implements Response {
         */
         boolean loginSuccess = MessageServer.addClient(value, Session.getCurrentSocket());
 
+
         /*TODO#4-4 loginSuccess == true 이면 Session.initializeId를 호출해서 현제 clinet의 id를 설정 합니다.
              - login success!를 client에게 반환 합니다.
         */
