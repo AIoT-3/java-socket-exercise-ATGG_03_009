@@ -16,10 +16,16 @@ import com.nhnacademy.server.thread.channel.Executable;
 import com.nhnacademy.server.thread.channel.RequestChannel;
 import lombok.extern.slf4j.Slf4j;
 
+import java.util.Objects;
+
 @Slf4j
 public class RequestHandler implements Runnable {
     public RequestHandler(RequestChannel requestChannel) {
         //TODO#3-1 requestChannel을 초기화 합니다.
+        if(Objects.isNull(requestChannel)){
+            throw new IllegalArgumentException();
+        }
+
         this.requestChannel = requestChannel;
     }
 
@@ -34,8 +40,8 @@ public class RequestHandler implements Runnable {
                 Executable executable = requestChannel.getJob();
                 executable.execute();
             }catch (Exception e){
-                if(e instanceof InterruptedException){
-                    log.debug("thread 종료!");
+                // 상위 레벨의 다른 코드 또는 스레드가 이 스레드가 인터럽트 되었음을 인지 할 수 있습니다.
+                if(e.getMessage().contains(InterruptedException.class.getName())){
                     Thread.currentThread().interrupt();
                 }
                 log.error("thread-exception : {}", e.getMessage(),e);

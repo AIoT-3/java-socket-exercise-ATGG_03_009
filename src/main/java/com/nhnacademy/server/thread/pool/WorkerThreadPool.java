@@ -65,7 +65,9 @@ public class WorkerThreadPool {
         //stop() 동기화 처리되어야 합니다.
 
         for(Thread thread : workerThreads){
-            thread.interrupt();
+            if(Objects.nonNull(thread) && thread.isAlive()){
+                thread.interrupt();
+            }
         }
 
         for(Thread thread : workerThreads){

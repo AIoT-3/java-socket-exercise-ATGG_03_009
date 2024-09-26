@@ -70,6 +70,11 @@ public class MethodJob implements Executable {
             }
         } catch (Exception e) {
             log.debug("thread-error:{}",e.getMessage(),e);
+
+            if(e instanceof InterruptedException){
+                Thread.currentThread().interrupt();
+            }
+
         }finally {
             //TODO#2-6 client socket이 null 아니면 client.close()를 호출 합니다.
             try {

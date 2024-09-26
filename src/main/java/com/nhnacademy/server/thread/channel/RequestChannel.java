@@ -16,11 +16,25 @@ import java.util.LinkedList;
 import java.util.Queue;
 
 public class RequestChannel {
+
     private final Queue<Executable> requestQueue;
-    private long QUEUE_MAX_SIZE = 10;
+    private static long QUEUE_MAX_SIZE = 10;
+
+    private final long queueSize;
 
     public RequestChannel() {
         //TODO#1-1 responseQueue를 LinkedList를 이용해서 초기화 합니다.
+        this(QUEUE_MAX_SIZE);
+    }
+
+    public RequestChannel(long queueSize) {
+        //TODO#
+        if(queueSize<0){
+            throw new IllegalArgumentException();
+        }
+
+        //TODO#
+        this.queueSize = queueSize;
         this.requestQueue = new LinkedList<>();
     }
 
