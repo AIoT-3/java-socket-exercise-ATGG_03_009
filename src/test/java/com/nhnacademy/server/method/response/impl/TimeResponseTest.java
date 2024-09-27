@@ -33,15 +33,26 @@ class TimeResponseTest {
     }
 
     @Test
+    void constructor(){
+        Assertions.assertInstanceOf(Response.class, response);
+    }
+
+    @Test
     void getMethod() {
         //TODO#5 getMethod()를 호출 후 time과 일치하는지 검증하세요
         Assertions.assertEquals("time",response.getMethod());
     }
 
     @Test
-    void validate(){
+    void validate1(){
         //TODO#6 response.validate()를 검증하세요
         Assertions.assertTrue(response.validate("time"));
+    }
+
+    @Test
+    void validate2(){
+        //TODO#6 response.validate()를 검증하세요
+        Assertions.assertFalse(response.validate("something"));
     }
 
     @Test
