@@ -54,19 +54,17 @@ class BroadCastResponseTest {
 
     @Test
     @Order(3)
-    void validate(){
-        Assertions.assertAll(
-                ()->{
-                    Assertions.assertTrue(broadCastResponse.validate("broadcast"));
-                },
-                ()->{
-                    Assertions.assertFalse(broadCastResponse.validate("login"));
-                }
-        );
+    void validate1(){
+        Assertions.assertTrue(broadCastResponse.validate("broadcast"));
+    }
+    @Test
+    @Order(4)
+    void validate2(){
+        Assertions.assertFalse(broadCastResponse.validate("doSomething"));
     }
 
     @Test
-    @Order(4)
+    @Order(5)
     @DisplayName("broadcast hello to 5 users")
     void execute() throws IOException {
         try(MockedStatic<MessageServer> mockedStatic = mockStatic(MessageServer.class)){
