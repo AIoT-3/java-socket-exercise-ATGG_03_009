@@ -24,7 +24,7 @@ public class ResponseFactory {
     private static final ArrayList<Response> responseList = new ArrayList<>();
     //maven-repository : https://mvnrepository.com/artifact/org.reflections/reflections
     //[참고] https://www.baeldung.com/reflections-library
-    
+
     static {
         Reflections reflections = new Reflections("com.nhnacademy.server");
         Set<Class<? extends Response>> classes = reflections.getSubTypesOf(Response.class);
