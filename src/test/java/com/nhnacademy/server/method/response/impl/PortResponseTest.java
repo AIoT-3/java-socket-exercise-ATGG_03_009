@@ -62,13 +62,20 @@ class PortResponseTest {
 
     @Test
     @Order(2)
-    @DisplayName("validate")
-    void validate(){
+    @DisplayName("validate:true")
+    void validate1(){
         Assertions.assertTrue(portResponse.validate("port"));
     }
 
     @Test
     @Order(3)
+    @DisplayName("validate:false")
+    void validate2(){
+        Assertions.assertFalse(portResponse.validate("doSomething"));
+    }
+
+    @Test
+    @Order(4)
     @DisplayName("port 5600")
     void execute1() {
         String actual = portResponse.execute("5600");
@@ -79,6 +86,6 @@ class PortResponseTest {
     @AfterAll
     static void tearDown() throws InterruptedException {
         thread1.interrupt();
-        thread1.join();
+        Thread.sleep(2000);
     }
 }
