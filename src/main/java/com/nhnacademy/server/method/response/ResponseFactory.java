@@ -16,6 +16,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.reflections.Reflections;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
@@ -31,7 +32,7 @@ public class ResponseFactory {
 
      */
 
-    private static final ArrayList<Response> responseList = new ArrayList<>();
+    private static final List<Response> responseList = new ArrayList<>();
     //maven-repository : https://mvnrepository.com/artifact/org.reflections/reflections
     //[참고] https://www.baeldung.com/reflections-library
     
@@ -41,6 +42,8 @@ public class ResponseFactory {
         //TODO#2-2 reflections로 부터 Response.class를 구현한 subType을 조회 합니다.
         Set<Class<? extends Response>> classes = reflections.getSubTypesOf(Response.class);
 
+        //Response 인터페이스를 구현(implements)한 하위(sub) 클래스들을 순회
+        //<? extends Response>는 Response 타입 또는 Response의 하위 타입만 허용하는 제한된 와일드카드
         for (Class<? extends Response> clazz : classes) {
             try {
                 //TODO#2-3 getDeclaredConstructor().newInstance() method를 호출해서 인스턴스를 생성 합니다.
