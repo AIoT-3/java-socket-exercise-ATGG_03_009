@@ -30,7 +30,7 @@ public class EchoServer {
         }
 
         // TODO#1-1: 소켓에서 InputStream/OutputStream을 얻어내 수신 및 송신에 적용합니다
-        try (Scanner socketIn = null;
+        try (Scanner socketIn = ;
                 PrintStream socketOut = null) {
 
             while (!Thread.currentThread().isInterrupted()) {
