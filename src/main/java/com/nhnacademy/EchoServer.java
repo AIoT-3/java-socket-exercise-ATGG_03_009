@@ -13,6 +13,8 @@
 package com.nhnacademy;
 
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.io.PrintStream;
 import java.net.ServerSocket;
 import java.net.Socket;
@@ -30,8 +32,8 @@ public class EchoServer {
         }
 
         // TODO#1-1: 소켓에서 InputStream/OutputStream을 얻어내 수신 및 송신에 적용합니다
-        try (Scanner socketIn = ;
-                PrintStream socketOut = null) {
+        try (Scanner socketIn = InputStreamReader;
+             PrintStream socketOut = null) {
 
             while (!Thread.currentThread().isInterrupted()) {
                 System.out.println("메시지를 기다립니다.");
