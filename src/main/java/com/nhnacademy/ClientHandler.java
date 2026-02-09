@@ -17,7 +17,7 @@ import lombok.extern.slf4j.Slf4j;
  */
 @Slf4j
 public class ClientHandler extends Thread {
-
+    Socket socket;
     /**
      * ClientHandler 생성자는 소켓을 받아서 초기화합니다.
      *
@@ -25,6 +25,7 @@ public class ClientHandler extends Thread {
      * @throws IOException 소켓 생성에 실패한 경우
      */
     public ClientHandler(Socket socket) throws IOException {
+        this.socket = socket;
     }
 
 
