@@ -26,7 +26,9 @@ import java.util.Scanner;
 public class ReconnectableServer {
     public static void echoHandler(Socket socket) {
         // TODO#1-1: 인수의 유효성의 검사합니다. 유효하지 않을 경우, IllegalArgumentException()을 발생시킵니다.
-
+        if(socket == null){
+            throw new IllegalArgumentException();
+        }
         /*
          * TOOD#1-2: 소켓에서 데이터 송수신을 위한 I/O Stream을 가져와 관련 객체를 생성하고,
          * 클라이언트와 데이터를 주고 받습니다.
@@ -44,6 +46,7 @@ public class ReconnectableServer {
                  * TODO#1-3: 클라이언트 접속을 기다리며, 접속하여 생성되는 소켓으로 메시지를 주고 받습니다.
                  * 연결이 끊어지면, 다시 접속을 기다립니다.
                  */
+
 
             }
         } catch (IOException e) {
