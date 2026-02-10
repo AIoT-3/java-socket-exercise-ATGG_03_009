@@ -33,6 +33,26 @@ public class ReconnectableServer {
          * TOOD#1-2: 소켓에서 데이터 송수신을 위한 I/O Stream을 가져와 관련 객체를 생성하고,
          * 클라이언트와 데이터를 주고 받습니다.
          */
+        try(
+            Scanner socketIn = new Scanner(socket.getInputStream());
+            PrintStream sockeOut = new PrintStream(socket.getOutputStream());
+        ){
+            System.out.println("연결");
+            while(true){
+                String line = socketIn.nextLine();
+                if(line.isEmpty()){
+                    System.out.println("종료");
+                    break;
+                }
+                System.out.println("수신: " + line);
+                sockeOut.println(line);
+            }
+
+        }catch (NoSuchElementException e){
+
+        }catch (IOException e){
+
+        }
     }
 
     public static void main(String[] args) {
@@ -46,7 +66,9 @@ public class ReconnectableServer {
                  * TODO#1-3: 클라이언트 접속을 기다리며, 접속하여 생성되는 소켓으로 메시지를 주고 받습니다.
                  * 연결이 끊어지면, 다시 접속을 기다립니다.
                  */
-
+                try(Socket socket = serverSocket.accept()){
+                    echoHandler(socket);
+                }
 
             }
         } catch (IOException e) {
