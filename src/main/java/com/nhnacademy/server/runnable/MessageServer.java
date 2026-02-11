@@ -88,7 +88,7 @@ public class MessageServer implements Runnable {
                  * - while 조건을 수정 하세요
                  * - printWriter의 println() method를 이용해서 client에게 message를 전송 합니다.
                  */
-                while (clientIn.readLine() != null) {
+                while ((recvMessage = clientIn.readLine()) != null) {
                     log.debug("[server]recv-message:{}",recvMessage);
 
                     clientOut.println(recvMessage);
