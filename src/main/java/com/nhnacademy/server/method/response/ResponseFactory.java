@@ -32,7 +32,7 @@ public class ResponseFactory {
          * TODO#1-9 responseList에서 parameter로 전달된 method에 해당된 구현체를 반환 합니다.
          * response가 존재하지 않다면 ResponseNotFoundException을 발생합니다.
          */
-        Response response =new EchoResponse();
+        Response response = new EchoResponse();
 
         if(response == null){
             throw new ResponseNotFoundException();
