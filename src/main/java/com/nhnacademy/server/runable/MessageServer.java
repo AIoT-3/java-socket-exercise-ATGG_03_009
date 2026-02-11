@@ -70,7 +70,12 @@ public class MessageServer implements Runnable {
 
                     // TODO#1-11 ResponseFactory를 이용해서 methodAndValue.getMethod()에 해당되는 response를
                     // 얻습니다.
-                    Response response = new EchoResponse();
+                    Response response = null;
+                    try{
+                        response = ResponseFactory.getResponse(methodAndValue.getMethod());
+                    }catch (ResponseNotFoundException re){
+                        log.debug("{}",re.getMessage());
+                    }
 
                     String sendMessage;
                     if (Objects.nonNull(response)) {
