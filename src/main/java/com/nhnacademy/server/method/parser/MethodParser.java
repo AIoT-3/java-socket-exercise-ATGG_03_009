@@ -27,8 +27,19 @@ public class MethodParser {
          * - message "" or null 이면 null을 반환 합니다.
          * - 파싱한 결과는 MethodAndValue로 반환 합니다.
          */
+        if(message == null || message.isEmpty()){
+            return null;
+        }
+        message = message.trim();
+        String[] parts = message.split("\\s+",2);//공백문자 1개이상
+        String method = parts[0];
+        String value = "";
+        if (parts.length == 2) {
+            value = parts[1];
+        }
 
-        return null;
+
+        return new MethodAndValue(method,value);
     }
 
     public static class MethodAndValue {
@@ -37,18 +48,18 @@ public class MethodParser {
 
         public MethodAndValue(String method, String value) {
             // TODO#1-2 초기화 합니다.
-            this.method = null;
-            this.value = null;
+            this.method = method;
+            this.value = value;
         }
 
         public String getMethod() {
             // TODO#1-3 method 반환 하빈다.
-            return null;
+            return method;
         }
 
         public String getValue() {
             // TODO#1-4 value 반환 하빈다.
-            return null;
+            return value;
         }
     }
 }
