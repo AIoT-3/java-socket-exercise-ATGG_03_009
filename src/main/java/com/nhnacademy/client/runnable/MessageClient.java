@@ -39,14 +39,16 @@ public class MessageClient implements Runnable {
     public MessageClient(String serverAddress, int serverPort) {
         // TODO#2-2 (serverAddress null or "") or serverPort <=0
         // IllegalArgumentException 발생 합니다.
-
+        if(serverAddress ==null || serverAddress.isEmpty() || serverPort <0){
+            throw new IllegalArgumentException();
+        }
         // TODO#2-3 serverAddress, serverProt를 초기화 합니다.
-        this.serverAddress = null;
-        this.serverPort = 0;
+        this.serverAddress = serverAddress;
+        this.serverPort = serverPort;
 
         try {
             // TODO#2-4 (serverAddress, serverProt)를 이용해서 cleintSocket을 생성 합니다.
-            clientSocket = null;
+            clientSocket = new Socket(serverAddress,serverPort);
         } catch (Exception e) {
             log.debug("create client socket error : {}", e.getMessage(), e);
             throw new RuntimeException(e);
@@ -65,19 +67,19 @@ public class MessageClient implements Runnable {
          * 하세요(System.in를 사용 하세요)
          */
         try (
-                PrintWriter clientOut = null;
-                BufferedReader clientIn = null;
-                BufferedReader stdIn = null;) {
+                PrintWriter clientOut = new PrintWriter(clientSocket.getOutputStream());
+                BufferedReader clientIn = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
+                BufferedReader stdIn = new BufferedReader(new InputStreamReader(System.in));) {
 
             System.out.print("send-message:");
-            String userMessage = null;
+            String userMessage = stdIn.readLine();
 
             /*
              * TODO#2-6 while 조건을 수정하세요
              * - stdIn.readLine() : 사용자로 부터 입력받은 값이 null 아니라면 입력받은 userMessage를
              * clientOut을 이용해서 서버로 전송 합니다.
              */
-            while (true) {
+            while (stdIn.readLine() != null) {
 
                 System.out.println(String.format("[client]recv-message:%s", clientIn.readLine()));
                 System.out.print("send-message:");
@@ -92,6 +94,13 @@ public class MessageClient implements Runnable {
         } finally {
             // TODO#2-7 client가 종료되면 cleintSocket이 null 아니라면 clientSocket의 close() method를
             // 호출해서 정상 종료 합니다.
+            if(clientSocket != null){
+                try {
+                    clientSocket.close();
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            }
 
         }
     }
