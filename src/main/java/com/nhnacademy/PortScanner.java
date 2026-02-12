@@ -78,6 +78,9 @@ public class PortScanner {
             // TODO#1-4: 소켓을 생성해 정상적으로 연결되는 경우, 포트를 저장합니다.
             try {
                 Socket socket = new Socket(host, port);
+
+                portList.add(port);
+                socket.close();
             } catch (IOException ignore) {
             }
         }
