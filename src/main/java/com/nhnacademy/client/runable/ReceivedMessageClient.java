@@ -15,10 +15,7 @@ package com.nhnacademy.client.runable;
 import com.nhnacademy.client.event.subject.Subject;
 import lombok.extern.slf4j.Slf4j;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
+import java.io.*;
 import java.net.Socket;
 import java.util.Objects;
 
@@ -31,6 +28,9 @@ public class ReceivedMessageClient implements Runnable {
         /*TODO#2-1 message를 수신하는 Thread입니다.
             - {socket , subject} is null 이면 IllegalArgumentException이 발생 합니다.
          */
+        if(socket == null || subject == null){
+            throw new IllegalArgumentException();
+        }
 
 
         //TODO#2-2 초기화 합니다.

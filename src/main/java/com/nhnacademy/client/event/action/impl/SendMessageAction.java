@@ -28,6 +28,7 @@ public class SendMessageAction implements MessageAction {
     public void execute(String message) {
         //TODO#1-12 printWriter를 이용해서 client ->  server로 message를 전송 합니다.
         printWriter.println(message);
+//        printWriter.flush(); 오토플러시 있음
 
     }
 }

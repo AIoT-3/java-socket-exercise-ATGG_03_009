@@ -133,7 +133,7 @@ public class MessageClientForm {
             - EventType.RECV 입니다.
          */
         MessageAction messageAction = new RecvMessageAction(this);
-        Observer observer = new MessageSendObserver(messageAction);
+        Observer observer = new MessageRecvObserver(messageAction);
         subject.register(EventType.RECV, observer);
     }
 
