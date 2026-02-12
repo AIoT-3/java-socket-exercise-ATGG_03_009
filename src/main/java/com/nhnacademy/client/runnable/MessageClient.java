@@ -33,7 +33,7 @@ public class MessageClient implements Runnable {
 
     public MessageClient() {
         // TODO#2-1 기본 생성자를 초기화 합니다.
-        this(null, 0);
+        this(DEFAULT_SERVER_ADDRESS, DEFAULT_PORT);
     }
 
     public MessageClient(String serverAddress, int serverPort) {
@@ -67,7 +67,7 @@ public class MessageClient implements Runnable {
          * 하세요(System.in를 사용 하세요)
          */
         try (
-                PrintWriter clientOut = new PrintWriter(clientSocket.getOutputStream());
+                PrintWriter clientOut = new PrintWriter(clientSocket.getOutputStream(),true);
                 BufferedReader clientIn = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
                 BufferedReader stdIn = new BufferedReader(new InputStreamReader(System.in));) {
 
@@ -79,8 +79,8 @@ public class MessageClient implements Runnable {
              * - stdIn.readLine() : 사용자로 부터 입력받은 값이 null 아니라면 입력받은 userMessage를
              * clientOut을 이용해서 서버로 전송 합니다.
              */
-            while (stdIn.readLine() != null) {
-
+            while ((userMessage = stdIn.readLine()) != null) {
+                clientOut.println(userMessage);
                 System.out.println(String.format("[client]recv-message:%s", clientIn.readLine()));
                 System.out.print("send-message:");
             }

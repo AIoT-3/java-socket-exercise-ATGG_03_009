@@ -24,5 +24,6 @@ public class ServerMain {
         // TODO#1-10 MessageServer 객체를 생성하고, 스레드를 이용해 동작시킵니다.
         MessageServer messageServer = new MessageServer();
         Thread thread = new Thread(messageServer);
+        thread.start();
     }
 }
