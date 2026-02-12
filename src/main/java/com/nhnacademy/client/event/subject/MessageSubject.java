@@ -23,7 +23,7 @@ public class MessageSubject implements Subject {
 
     public MessageSubject() {
         //TODO#1-1 Observer를 등록한 thread list를 생성 합니다. thread safety 해야 합니다.
-        observers = null;
+        observers = new ArrayList<>();
     }
 
     @Override
