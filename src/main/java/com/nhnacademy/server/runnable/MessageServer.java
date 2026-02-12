@@ -56,7 +56,7 @@ public class MessageServer implements Runnable {
             // TODO#1-5 client가 serverSocket에 연결될 때 까지 대기 합니다.
             try (Socket client = serverSocket.accept();
                  // TODO#1-6 client로 부터 전달 되는 stream 데이터를 처리하기 위해서 BufferedReader를 초기화 합니다.
-                 BufferedReader clientIn = new BufferedReader(new InputStreamReader(System.in));
+                 BufferedReader clientIn = new BufferedReader(new InputStreamReader(client.getInputStream()));
 
                     /*
                      * TODO#1-7 server가 client에게 응답하기 위해서 PrintWriter를 이용해서 메시지를 전송 합니다.
