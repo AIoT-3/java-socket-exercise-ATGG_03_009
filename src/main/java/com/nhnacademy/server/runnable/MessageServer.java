@@ -34,7 +34,7 @@ public class MessageServer implements Runnable {
     public MessageServer(int port) {
         // TODO#1-2 port <0 이면 IllegalArgumentException이 발생 합니다.
         // [참고] 소켓 바인딩(bind) 과정에서 포트번호를 0으로 설정하면, 운영체제(OS)가 자동으로 비어 있는 포트 번호를 선택해 바인딩해줍니다.
-        if(port <0){
+        if (port <= 0) {
             throw new IllegalArgumentException();
         }
 
@@ -54,9 +54,9 @@ public class MessageServer implements Runnable {
         while (!Thread.currentThread().isInterrupted()) {
 
             // TODO#1-5 client가 serverSocket에 연결될 때 까지 대기 합니다.
-            try (Socket client = new Socket();
-                    // TODO#1-6 client로 부터 전달 되는 stream 데이터를 처리하기 위해서 BufferedReader를 초기화 합니다.
-                    BufferedReader clientIn = new BufferedReader(new InputStreamReader(System.in));
+            try (Socket client = serverSocket.accept();
+                 // TODO#1-6 client로 부터 전달 되는 stream 데이터를 처리하기 위해서 BufferedReader를 초기화 합니다.
+                 BufferedReader clientIn = new BufferedReader(new InputStreamReader(System.in));
 
                     /*
                      * TODO#1-7 server가 client에게 응답하기 위해서 PrintWriter를 이용해서 메시지를 전송 합니다.
@@ -65,7 +65,7 @@ public class MessageServer implements Runnable {
                      * https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/
                      * PrintWriter.html
                      */
-                    PrintWriter clientOut = new PrintWriter(client.getOutputStream());) {
+                 PrintWriter clientOut = new PrintWriter(client.getOutputStream());) {
                 /*
                  * TODO#1-8 cleint의 address(IP), PORT 를 로그로 출력 합니다.
                  * - client socket을 이용해서 inetAddress를 구합니다.
@@ -89,7 +89,7 @@ public class MessageServer implements Runnable {
                  * - printWriter의 println() method를 이용해서 client에게 message를 전송 합니다.
                  */
                 while ((recvMessage = clientIn.readLine()) != null) {
-                    log.debug("[server]recv-message:{}",recvMessage);
+                    log.debug("[server]recv-message:{}", recvMessage);
 
                     clientOut.println(recvMessage);
                     clientOut.flush();
