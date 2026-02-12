@@ -65,7 +65,7 @@ public class MessageServer implements Runnable {
                      * https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/
                      * PrintWriter.html
                      */
-                 PrintWriter clientOut = new PrintWriter(client.getOutputStream());) {
+                 PrintWriter clientOut = new PrintWriter(new BufferedOutputStream(client.getOutputStream()));) {
                 /*
                  * TODO#1-8 cleint의 address(IP), PORT 를 로그로 출력 합니다.
                  * - client socket을 이용해서 inetAddress를 구합니다.
