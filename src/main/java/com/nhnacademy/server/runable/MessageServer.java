@@ -70,12 +70,8 @@ public class MessageServer implements Runnable {
 
                     // TODO#1-11 ResponseFactory를 이용해서 methodAndValue.getMethod()에 해당되는 response를
                     // 얻습니다.
-                    Response response = null;
-                    try{
-                        response = ResponseFactory.getResponse(methodAndValue.getMethod());
-                    }catch (ResponseNotFoundException re){
-                        log.debug("{}",re.getMessage());
-                    }
+                    Response response = ResponseFactory.getResponse(methodAndValue.getMethod());
+
 
                     String sendMessage;
                     if (Objects.nonNull(response)) {
@@ -83,7 +79,7 @@ public class MessageServer implements Runnable {
                         sendMessage = response.execute(methodAndValue.getValue());
                     } else {
                         // TODO#1-13 response가 null 이면 sendMessage를 "{echo} method not found" 로 설정 합니다.
-                        sendMessage=String.format("{%s} method not found!",methodAndValue.getMethod());
+                        sendMessage=String.format("{%s} method not found",methodAndValue.getMethod());
                     }
                     out.println(sendMessage);
                     out.flush();
