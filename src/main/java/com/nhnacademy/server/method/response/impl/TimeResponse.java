@@ -16,6 +16,7 @@ import com.nhnacademy.server.method.response.Response;
 import org.apache.commons.lang3.StringUtils;
 
 import java.sql.Date;
+import java.time.DateTimeException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
@@ -40,10 +41,9 @@ public class TimeResponse implements Response {
 
         //TODO#3  value(date format) 의해서 formatting 하는 과정에서 value의 형식이 잘못 되었 다면 DEFAULT_DATETIME_FORMAT 으로 반환 합니다.
         try{
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern(value);
-            return now.format(formatter);
-        }catch (IllegalArgumentException e){
-            return now.format(DateTimeFormatter.ofPattern(DEFAULT_DATETIME_FORMAT));
+            return DateTimeFormatter.ofPattern(value).format(now);
+        }catch (DateTimeException e){
+            return DEFAULT_DATETIME_FORMAT;
         }
 
     }
