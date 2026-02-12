@@ -23,7 +23,7 @@ public class ResponseFactory {
     private static final ArrayList<Response> responseList = new ArrayList<>() {
         {
             // TODO#1-8 EchoResponse 객체를 성성해서 추가 합니다.
-            add(new EchoResponse());
+            add(new EchoResponse());//익명클래스 생성과 사용을 같이할수있음
         }
     };
 
@@ -32,10 +32,12 @@ public class ResponseFactory {
          * TODO#1-9 responseList에서 parameter로 전달된 method에 해당된 구현체를 반환 합니다.
          * response가 존재하지 않다면 ResponseNotFoundException을 발생합니다.
          */
-        Response response = responseList.stream()
-                .filter(o->o.validate(method))
-                .findFirst()
-                .orElse(null);
+        Response response = null;
+        for(Response r : responseList){
+            if(r.validate(method)){
+                response = r;
+            }
+        }
 
         if(response == null){
             throw new ResponseNotFoundException();
