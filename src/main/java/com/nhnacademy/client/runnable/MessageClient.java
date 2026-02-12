@@ -39,7 +39,7 @@ public class MessageClient implements Runnable {
     public MessageClient(String serverAddress, int serverPort) {
         // TODO#2-2 (serverAddress null or "") or serverPort <=0
         // IllegalArgumentException 발생 합니다.
-        if(serverAddress ==null || serverAddress.isEmpty() || serverPort <0){
+        if (serverAddress == null || serverAddress.isBlank() || serverPort <= 0) {
             throw new IllegalArgumentException();
         }
         // TODO#2-3 serverAddress, serverProt를 초기화 합니다.
@@ -48,7 +48,7 @@ public class MessageClient implements Runnable {
 
         try {
             // TODO#2-4 (serverAddress, serverProt)를 이용해서 cleintSocket을 생성 합니다.
-            clientSocket = new Socket(serverAddress,serverPort);
+            clientSocket = new Socket(serverAddress, serverPort);
         } catch (Exception e) {
             log.debug("create client socket error : {}", e.getMessage(), e);
             throw new RuntimeException(e);
@@ -67,7 +67,8 @@ public class MessageClient implements Runnable {
          * 하세요(System.in를 사용 하세요)
          */
         try (
-                PrintWriter clientOut = new PrintWriter(clientSocket.getOutputStream(),true);
+                //PrintWriter는 텍스트 출력에 특화
+                PrintWriter clientOut = new PrintWriter(new BufferedOutputStream(clientSocket.getOutputStream()));
                 BufferedReader clientIn = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
                 BufferedReader stdIn = new BufferedReader(new InputStreamReader(System.in));) {
 
@@ -94,7 +95,7 @@ public class MessageClient implements Runnable {
         } finally {
             // TODO#2-7 client가 종료되면 cleintSocket이 null 아니라면 clientSocket의 close() method를
             // 호출해서 정상 종료 합니다.
-            if(clientSocket != null){
+            if (clientSocket != null) {
                 try {
                     clientSocket.close();
                 } catch (IOException e) {
