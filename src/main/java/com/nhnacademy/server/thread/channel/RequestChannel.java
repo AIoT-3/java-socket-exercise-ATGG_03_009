@@ -16,12 +16,23 @@ import java.util.LinkedList;
 import java.util.Queue;
 
 public class RequestChannel {
+
     private final Queue<Executable> requestQueue;
-    private long QUEUE_MAX_SIZE = 10;
+    private static long QUEUE_MAX_SIZE = 10;
+
+    private final long queueSize;
 
     public RequestChannel() {
         //TODO#1-1 responseQueue를 LinkedList를 이용해서 초기화 합니다.
+        this(QUEUE_MAX_SIZE);
+    }
 
+    public RequestChannel(long queueSize) {
+        if(queueSize<0){
+            throw new IllegalArgumentException();
+        }
+
+        this.queueSize = queueSize;
         this.requestQueue = new LinkedList<>();
     }
 
@@ -37,19 +48,24 @@ public class RequestChannel {
 
         //TODO#1-3 requestQueue에 executable을 추가히고 대기하고 있는 thread를 깨웁니다.
         requestQueue.add(executable);
-        notifyAll();
-
+        notify();
     }
 
     public synchronized Executable getJob(){
         //TODO#1-4 requestQueue.isEmpty() 이면 대기 합니다.
         while(requestQueue.isEmpty()){
-            break;
+            try {
+                wait();
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
         }
 
         //TODO#1-5 requestQueue에서 작업을 반환하고 대기하고 있는 thread를 깨웁니다.
-        notifyAll();
+        notify();
         return requestQueue.poll();
     }
 
 }
+
+
