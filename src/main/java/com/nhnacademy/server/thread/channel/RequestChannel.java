@@ -21,13 +21,18 @@ public class RequestChannel {
 
     public RequestChannel() {
         //TODO#1-1 responseQueue를 LinkedList를 이용해서 초기화 합니다.
+
         this.requestQueue = new LinkedList<>();
     }
 
     public synchronized void addJob(Executable executable){
         //TODO#1-2 where 조건이 requestQueue.size() >= QUEUE_MAX_SIZE 이면 대기 합니다.
         while(requestQueue.size() >= QUEUE_MAX_SIZE){
-            break;
+            try {
+                wait();
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
         }
 
         //TODO#1-3 requestQueue에 executable을 추가히고 대기하고 있는 thread를 깨웁니다.
