@@ -58,7 +58,7 @@ public class MethodJob implements Executable {
                 if (Objects.nonNull(response)) {
                     sendMessage = response.execute(methodAndValue.getValue());
                 }else {
-                    sendMessage = String.format("{%s} method not found!", methodAndValue.getMethod());
+                    sendMessage = String.format("{%s} no method", methodAndValue.getMethod());
                 }
                 out.println(sendMessage);
                 out.flush();
