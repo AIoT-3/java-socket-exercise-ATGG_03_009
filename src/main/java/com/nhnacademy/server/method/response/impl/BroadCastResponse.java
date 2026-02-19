@@ -42,8 +42,23 @@ public class BroadCastResponse implements Response {
         List<String> ids = MessageServer.getClientIds();
         int sendCount=0;
 
-        
-
-        return String.format("{%d}명에게 \"{%S}\"를 전송 했습니다.",sendCount,value);
+        for(String id : ids){
+            Socket client = MessageServer.getClientSocket(id);
+            if(client.isClosed()){
+                if(Session.isLogin()) {
+                    MessageServer.removeClient(Session.getCurrentId());
+                }
+                continue;
+            }
+            try {
+                log.debug("id:{},{}",id,client);
+                PrintWriter out = new PrintWriter(client.getOutputStream(),true);
+                out.println(value);
+                sendCount++;
+            } catch (IOException e) {
+                log.debug("broadcast-error:{}",e.getMessage(),e);
+            }
+        }
+        return String.format("{%d}명에게 \"{%S}\" 전송",sendCount,value);
     }
 }
