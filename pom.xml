@@ -79,6 +79,13 @@
     <!--TODO#1 Reflection 관련 api 추가
       https://mvnrepository.com/artifact/org.reflections/reflections
     -->
+    <!-- Source: https://mvnrepository.com/artifact/org.reflections/reflections -->
+    <dependency>
+      <groupId>org.reflections</groupId>
+      <artifactId>reflections</artifactId>
+      <version>0.10.2</version>
+      <scope>compile</scope>
+    </dependency>
     <dependency>
       <groupId>org.reflections</groupId>
       <artifactId>reflections</artifactId>
