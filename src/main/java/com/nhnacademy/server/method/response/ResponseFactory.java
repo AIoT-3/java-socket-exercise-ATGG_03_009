@@ -28,13 +28,20 @@ public class ResponseFactory {
     }};
 
     public static Response getResponse(String method){
-        Response response = responseList.stream()
-                .filter(o->o.validate(method))
-                .findFirst()
-                .orElse(null);
-        if(Objects.isNull(response)){
-            throw new ResponseNotFoundException();
+//        Response response = responseList.stream()
+//                .filter(o->o.validate(method))
+//                .findFirst()
+//                .orElse(null);
+//        if(Objects.isNull(response)){
+//            throw new ResponseNotFoundException();
+//        }
+        Response response = null;
+        for(int i =0; i<responseList.size(); i++){
+            if(responseList.get(i).validate(method)){
+                response = responseList.get(i);
+            }
         }
+
         return response;
     }
 
