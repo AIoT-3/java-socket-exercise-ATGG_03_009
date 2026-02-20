@@ -44,7 +44,8 @@ public class RequestChannel {
             } catch (InterruptedException e) {
                 throw new RuntimeException(e);
             }
-        }
+        }//일꾼들이 일을해야하는데 대기를함
+        // 작업대기열을 공유 오래걸리는애 1명 오래안걸리는애 1명이있는데 오래안걸리는친구가 더많은 작업을함
 
         //TODO#1-3 requestQueue에 executable을 추가히고 대기하고 있는 thread를 깨웁니다.
         requestQueue.add(executable);
