@@ -63,7 +63,7 @@ public class RequestChannel {
         }
 
         //TODO#1-5 requestQueue에서 작업을 반환하고 대기하고 있는 thread를 깨웁니다.
-        notify();
+        notifyAll();
         return requestQueue.poll();
     }
 
