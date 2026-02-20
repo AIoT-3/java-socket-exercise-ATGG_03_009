@@ -31,7 +31,9 @@ public class RecvMessageAction implements MessageAction {
             - messageClientForm.getMessageArea()에 message를 추가 합니다.
             - message 추가 후 개행 문자를 추가로 삽입 합니다.
          */
-        SwingUtilities.invokeLater(() -> {//작업대기열이 생겨서 순차적으로 함 synchronized를 쓰면 다른곳에서 접근을못함
+        SwingUtilities.invokeLater(() -> {
+            //내부적으로 작업대기열이 생겨서 순차적으로 함
+            // synchronized를 쓰면 다른곳에서 접근을못함
             messageClientForm.getMessageArea().append(message);
             messageClientForm.getMessageArea().append(System.lineSeparator());
         });
