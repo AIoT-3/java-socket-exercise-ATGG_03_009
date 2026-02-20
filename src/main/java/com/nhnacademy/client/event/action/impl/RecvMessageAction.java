@@ -15,6 +15,8 @@ package com.nhnacademy.client.event.action.impl;
 import com.nhnacademy.client.event.action.MessageAction;
 import com.nhnacademy.client.ui.form.MessageClientForm;
 
+import javax.swing.*;
+
 public class RecvMessageAction implements MessageAction {
     private final MessageClientForm messageClientForm;
 
@@ -29,7 +31,10 @@ public class RecvMessageAction implements MessageAction {
             - messageClientForm.getMessageArea()에 message를 추가 합니다.
             - message 추가 후 개행 문자를 추가로 삽입 합니다.
          */
-        messageClientForm.getMessageArea().append(message);
-        messageClientForm.getMessageArea().append(System.lineSeparator());
+        SwingUtilities.invokeLater(() -> {
+            messageClientForm.getMessageArea().append(message);
+            messageClientForm.getMessageArea().append(System.lineSeparator());
+        });
+
     }
 }
