@@ -63,9 +63,9 @@ public class RequestChannel {
         }
 
         //TODO#1-5 requestQueue에서 작업을 반환하고 대기하고 있는 thread를 깨웁니다.
-        notifyAll();//대기하고있는 생산자 소비자 일단 다깨움 대기열이 빈곳을 채움
-        //그냥 notify() 쓰면 생산자 또는 소비자 랜덤으로 1개만 깨움
-        // 이게 블록킹큐
+        notifyAll();//대기하고있는 생산자 소비자 일단 다깨움 생산자가 소비자자리채우고 소비자가 생산자 자리를채움
+        //그냥 notify() 쓰면 생산자 또는 소비자 랜덤으로 1개만 깨움 생산자가 생산자 깨우고 소비자가 소비자를 깨울수가있음
+        //이게 블록킹큐
         return requestQueue.poll();
     }
 
